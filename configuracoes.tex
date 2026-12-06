@@ -1,0 +1,45 @@
+
+% Tema
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Idioma e codificação
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% Pacotes matemáticos
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+
+% Figuras e tabelas
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{subcaption}
+
+% Diagramas
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% Cores
+\definecolor{azulprincipal}{RGB}{25,55,95}
+
+\setbeamercolor{structure}{fg=azulprincipal}
+
+% Configurações visuais
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\graphicspath{{figuras/}}
+
+% Sumário no início de cada seção
+\AtBeginSection[]{
+    \begin{frame}{Sumário}
+        \tableofcontents[
+            currentsection,
+            hideallsubsections
+        ]
+    \end{frame}
+}

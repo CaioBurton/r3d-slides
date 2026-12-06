@@ -1,0 +1,50 @@
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\input{configuracoes}
+
+% Informações da apresentação
+\title{Reconstrução 3D}
+\subtitle{Visão Computacional}
+\author{Nome do apresentador}
+\institute{Nome da instituição}
+\date{\today}
+
+\begin{document}
+
+% Capa
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Sumário
+\begin{frame}{Sumário}
+    \tableofcontents[hideallsubsections]
+\end{frame}
+
+% Seções da apresentação
+\input{secoes/01_introducao}
+\input{secoes/02_shape_from_x}
+\input{secoes/03_escaneamento}
+\input{secoes/04_representacoes}
+\input{secoes/05_modelos}
+\input{secoes/06_aparencia}
+\input{secoes/07_conclusao}
+
+% Referências bibliográficas
+\begin{frame}[allowframebreaks]{Referências}
+    \nocite{szeliski2022}
+    \bibliographystyle{apalike}
+    \bibliography{referencias}
+\end{frame}
+
+% Encerramento
+\begin{frame}
+    \centering
+    \Huge Obrigado!
+    
+    \vspace{0.5cm}
+    \Large Perguntas?
+\end{frame}
+
+\end{document}

@@ -1,0 +1,25 @@
+# Arquivos auxiliares gerados pelo LaTeX/latexmk
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# PDF compilado da apresentação
+/main.pdf
+
+# Diretórios de saída comuns
+/build/
+/out/
