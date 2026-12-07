@@ -1,11 +1,26 @@
 
 \section{Considerações finais}
 
-\subsection{Síntese das técnicas}
-
-\subsection{Comparação entre abordagens}
-
-\subsection{Desafios e limitações}
-
-% 13.8 — Additional reading
-\subsection{Leituras complementares}
+\begin{frame}{Síntese, comparação e desafios}
+    \footnotesize
+    \begin{tabular}{@{}p{3.1cm}p{3.8cm}p{4.4cm}@{}}
+        \toprule
+        \textbf{Técnica} & \textbf{Pista / sensor} & \textbf{Ideia central}\\
+        \midrule
+        Shape from shading & intensidade & $I=R(p,q)$ + suavidade\\
+        Estéreo fotométrico & várias luzes & $I_k=\rho\,\hat{\mathbf n}\cdot\mathbf v_k$\\
+        Textura / foco & encurtamento, desfoque & orientação local; $\ge2$ focos\\
+        Escaneamento ativo & laser, luz estruturada, ToF & triangulação / tempo de voo\\
+        Fusão & ICP + TSDF & registro e média ponderada\\
+        Modelos & rosto, corpo, prédio & PCA, cadeias cinemáticas, planos\\
+        Aparência & múltiplas imagens & textura, albedo, BRDF\\
+        \bottomrule
+    \end{tabular}
+    \vspace{4pt}
+    \small
+    \begin{itemize}
+        \item \textbf{Passivas} (simples, dependem da cena) $\times$ \textbf{ativas} (precisas, sensíveis a reflexos e movimento); \textbf{genéricas} $\times$ \textbf{baseadas em modelo}.
+        \item \textbf{Desafios}: mal-posição, superfícies especulares, ICP local, escala/memória, cenas dinâmicas, generalização das redes.
+    \end{itemize}
+    {\tiny Referência: \livro, Cap.~13, pp.~805--857; leituras na Seção 13.8.}
+\end{frame}

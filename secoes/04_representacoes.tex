@@ -1,23 +1,74 @@
 
 % 13.3, 13.4 e 13.5 — Representações 3D
-
 \section{Representações tridimensionais}
 
-% 13.3 — Surface representations
-\subsection{Representações baseadas em superfícies}
+\begin{frame}{Superfícies: interpolação e simplificação}
+    \begin{columns}[c]
+        \column{0.58\textwidth}
+        \figura{fig13_15}{2.8cm}{13.15}{828}{Hoppe 1996}
+        {\scriptsize Malha progressiva: 150, 500, 1\,000 e 13\,546 faces.}
+        \column{0.42\textwidth}
+        \small
+        \textbf{Interpolação}
+        \begin{itemize}
+            \item Dados esparsos $\to$ \textbf{minimização de energia} regularizada; elementos finitos, \emph{B-splines}, funções de base radial.
+            \item Topologia conhecida e fixa.
+        \end{itemize}
+        \textbf{Simplificação}
+        \begin{itemize}
+            \item Níveis de detalhe: \textbf{malha progressiva} por \emph{edge collapses}.
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.3.1 — Surface interpolation
-% 13.3.2 — Surface simplification
-% 13.3.3 — Geometry images
+\begin{frame}{\emph{Geometry images}}
+    \figura{fig13_16}{4.2cm}{13.16}{828}{Gu, Gortler e Hoppe 2002}
+    \small
+    \begin{itemize}
+        \item Malhas são irregulares: difíceis de comprimir e de manter em cache.
+        \item Corta-se a malha e \textbf{achata-se em um quadrado}: grade regular de $(x,y,z)$ (a), com \textbf{mapa de normais} (b) que compensa a compressão.
+    \end{itemize}
+\end{frame}
 
-% 13.4 — Point-based representations
-\subsection{Representações baseadas em pontos}
+\begin{frame}{Pontos: \emph{surfels} e \emph{moving least squares}}
+    \figura{fig13_17}{3.6cm}{13.17}{830}{Pauly, Keiser et al.\ 2003}
+    \small
+    \begin{itemize}
+        \item Vértices viram \textbf{pontos orientados}; suavidade por potenciais entre pares; topologia e densidade livres, o que ajuda a interpolar dados com buracos.
+        \item Renderização: \emph{splatting}, triangulação local ou conversão em função implícita.
+        \item \textbf{MLS} estima a distância com sinal mesmo com densidade irregular.
+    \end{itemize}
+\end{frame}
 
-% 13.5 — Volumetric representations
-\subsection{Representações volumétricas}
+\begin{frame}{Volumes: superfícies implícitas e neurais}
+    \begin{columns}[c]
+        \column{0.55\textwidth}
+        \figura{fig13_18}{2.8cm}{13.18}{832}{Saito, Huang et al.\ 2019}
+        {\scriptsize PIFu: modelo 3D de pessoa vestida a partir de uma imagem.}
+        \column{0.45\textwidth}
+        \eqbox{F<0\ \text{(dentro)},\quad F>0\ \text{(fora)}}
+    \end{columns}
+    \small
+    \begin{itemize}
+        \item \textbf{SDF} em grade/octree: consulta rápida e \emph{marching cubes}. \textbf{Poisson} (Kazhdan et al., 2006): ocupação 0/1 suavizada em octree.
+        \item \textbf{Redes}: DeepSDF, Occupancy Networks, PIFu e \textbf{NeRF} mapeiam $(x,y,z)$ para distância, ocupação ou radiância.
+    \end{itemize}
+\end{frame}
 
-% 13.5.1 — Implicit surfaces and level sets
-\subsection{Superfícies implícitas e Level Sets}
+\begin{frame}{Comparação entre representações}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}p{2.1cm}p{3.1cm}p{3.2cm}p{3.5cm}@{}}
+        \toprule
+        & \textbf{Superfícies (13.3)} & \textbf{Pontos (13.4)} & \textbf{Volumes (13.5)}\\
+        \midrule
+        \textbf{Exemplos} & malhas, \emph{splines}, subdivisão & partículas, \emph{surfels}, MLS & SDF/TSDF, Poisson, NeRF\\
+        \textbf{Topologia} & fixa & livre & livre\\
+        \textbf{Pontos fortes} & detalhe, LOD, compressão & interpola buracos & suave; \emph{marching cubes}\\
+        \textbf{Limitações} & triângulos irregulares & precisa de conversão para renderizar & memória (octree, \emph{hashing})\\
+        \bottomrule
+    \end{tabular}
+    \vspace{3pt}
 
-% Síntese das seções 13.3, 13.4 e 13.5
-\subsection{Comparação entre representações}
+    {\scriptsize Síntese elaborada a partir das Seções 13.3--13.5 (não é uma tabela do livro).}
+\end{frame}

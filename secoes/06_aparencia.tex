@@ -1,13 +1,37 @@
 
 % 13.7 — Recovering texture maps and albedos (p. 850)
-
 \section{Recuperação da aparência}
 
-% 13.7 — Recovering texture maps and albedos
-\subsection{Mapas de textura e albedo}
+\begin{frame}{Mapas de textura e albedo}
+    \begin{columns}[c]
+        \column{0.55\textwidth}
+        \figura{fig13_31}{3.4cm}{13.31}{852}{Sato, Wheeler e Ikeuchi 1997}
+        {\scriptsize (a) imagens projetadas; (b) albedo; (c) com especular.}
+        \column{0.45\textwidth}
+        \small
+        \begin{itemize}
+            \item Coordenadas $(u,v)$ por \textbf{desdobramento} da superfície.
+            \item Várias imagens: \textbf{textura dependente de vista} ou mapa único (\emph{graph cut} + \emph{blending}).
+            \item Luz direcional $\Rightarrow$ separar \textbf{albedo} (difuso) do termo especular $k_s$ de \textbf{Torrance--Sparrow}.
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.7.1 — Estimating BRDFs
-\subsection{Estimação de BRDFs}
+\begin{frame}{BRDF e captura de modelos 3D}
+    \begin{columns}[c]
+        \column{0.5\textwidth}
+        \figura{fig13_32}{3.2cm}{13.32}{853}{Lensch, Kautz et al.\ 2003}
+        \column{0.5\textwidth}
+        \small
+        \textbf{BRDF}\; $f_r(\theta_i,\phi_i,\theta_r,\phi_r;\lambda)$\\
+        \textbf{SVBRDF}\; $f_v(x,y,\theta_i,\phi_i,\theta_r,\phi_r;\lambda)$\\
+        \textbf{BSSRDF} (8D, espalhamento subsuperficial).
+        \vspace{3pt}
 
-% 13.7.2 — Application: 3D model capture
-\subsection{Aplicação: captura de modelos 3D}
+        \emph{Lumitexels} agrupados em materiais (Lafortune).
+    \end{columns}
+    \small
+    \begin{itemize}
+        \item \textbf{Captura de modelos 3D} (\emph{3D photography}): \emph{features} $\to$ SfM $\to$ profundidade densa $\to$ modelo $\to$ textura (ARC3D, Pix4D). Versões interativas: Façade, VideoTrace.
+    \end{itemize}
+\end{frame}

@@ -1,13 +1,79 @@
 
 % 13.2 — 3D scanning (p. 816)
-
 \section{Escaneamento tridimensional}
 
-% 13.2 — 3D scanning
-\subsection{Técnicas de escaneamento 3D}
+\begin{frame}{Faixa de laser e sombra projetada}
+    \begin{columns}[c]
+        \column{0.6\textwidth}
+        \figura{fig13_7}{3.4cm}{13.7}{816}{Curless e Levoy 1996}
+        \column{0.4\textwidth}
+        \small
+        \begin{itemize}
+            \item Iluminação ativa $\Rightarrow$ sensores de profundidade precisos; \textbf{RGB-D} = cor + profundidade.
+            \item Um plano de luz varre o objeto; a deformação da faixa $\Rightarrow$ \textbf{triangulação} do 3D.
+            \item Variante (Bouguet e Perona, 1999): \textbf{haste projetando sombra}, com lâmpada ou Sol.
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.2.1 — Range data merging
-\subsection{Integração de dados de profundidade}
+\begin{frame}{Luz estruturada e Kinect}
+    \figura{fig13_9}{2.9cm}{13.9}{818}{Zhang 2012}
+    \small
+    \begin{itemize}
+        \item \textbf{Código binário/Gray}: com 1\,024 colunas, bastam \textbf{10 padrões} (cerca de $1/3$ s a 30\,Hz). Também: franjas senoidais (\emph{fringe projection}).
+        \item \textbf{Kinect}: padrão IR \emph{speckle} pseudoaleatório; a \textbf{paralaxe} dos pontos em relação ao esperado dá a profundidade (painel c: sombras onde o projetor não alcança).
+    \end{itemize}
+\end{frame}
 
-% 13.2.2 — Application: Digital heritage
-\subsection{Aplicação: patrimônio histórico digital}
+\begin{frame}{ToF, \emph{stereo} ativo e \emph{spacetime stereo}}
+    \figura{fig13_10}{3.6cm}{13.10}{819}{Zhang, Snavely et al.\ 2004}
+    \small
+    \begin{itemize}
+        \item \textbf{ToF}: luz pulsada ou modulada; mede o tempo/fase de retorno (Kinect V2).
+        \item \textbf{\emph{Stereo} ativo}: padrões projetados dão textura artificial ou correspondência sem ambiguidade.
+        \item \textbf{\emph{Spacetime stereo}}: profundidade quase constante numa janela espaço-tempo $\Rightarrow$ rostos densos em \emph{frame-rate}.
+        \item Cuidado: \textbf{espelhos} --- o scanner mede o modelo virtual refletido.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Fusão de profundidade: ICP e VRIP}
+    \begin{columns}[c]
+        \column{0.55\textwidth}
+        \figura{fig13_11}{4.6cm}{13.11}{822}{Curless e Levoy 1996}
+        \column{0.45\textwidth}
+        \small
+        \begin{itemize}
+            \item \textbf{Registro}: \textbf{ICP} alterna casar pontos mais próximos e resolver a orientação absoluta 3D; só acha ótimos locais.
+            \item \textbf{Integração}: média ponderada de funções de distância com sinal truncadas (\textbf{TSDF/VRIP}).
+            \item Rótulos de espaço vazio/não visto preenchem buracos (b); \emph{marching cubes} extrai a malha.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Resultados: \emph{Happy Buddha} e KinectFusion}
+    \begin{columns}[c]
+        \column{0.5\textwidth}
+        \figura{fig13_12}{3.4cm}{13.12}{823}{Curless e Levoy 1996}
+        \column{0.5\textwidth}
+        \figura{fig13_13}{3.4cm}{13.13}{823}{Newcombe, Izadi et al.\ 2011}
+    \end{columns}
+    \small
+    \begin{itemize}
+        \item \emph{Buddha}: varreduras parciais $\to$ fundidas $\to$ modelo colorido $\to$ cópia por estereolitografia.
+        \item \textbf{KinectFusion}: SLAM tipo ICP + TSDF em tempo real; sucessores: \emph{Voxel Hashing}, \emph{DynamicFusion}, \emph{BundleFusion}, TSDF neural.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Aplicação: patrimônio digital}
+    \begin{columns}[c]
+        \column{0.58\textwidth}
+        \figura{fig13_14}{3.8cm}{13.14}{825}{Banno, Masuda et al.\ 2008}
+        \column{0.42\textwidth}
+        \small
+        \begin{itemize}
+            \item Análise, preservação, restauração e réplicas de obras culturais.
+            \item \textbf{Digital Michelangelo} (Levoy et al., 2000): \emph{laser stripe} + câmeras em pórtico; \emph{David} e a \emph{Forma Urbis Romae}.
+            \item \textbf{Angkor-Thom}: templo inteiro com laser sobre balão.
+        \end{itemize}
+    \end{columns}
+\end{frame}
