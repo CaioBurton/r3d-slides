@@ -17,6 +17,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multicol}
+\usepackage{enumerate}
 \usepackage{subcaption}
 
 % Diagramas
@@ -34,12 +35,24 @@
 
 \graphicspath{{figuras/}}
 
-% Sumário no início de cada seção
-\AtBeginSection[]{
-    \begin{frame}{Sumário}
-        \tableofcontents[
-            currentsection,
-            hideallsubsections
-        ]
-    \end{frame}
-}
+
+% ---------------------------------------------------------------
+% Macros para figuras do livro (sempre com referência à fonte)
+% ---------------------------------------------------------------
+\newcommand{\livro}{Szeliski, \emph{Computer Vision: Algorithms and Applications}, 2ª ed.\ (2022)}
+
+% \fonte{n}{pagina}{credito original}
+\newcommand{\fonte}[3]{}
+
+% \figura{arquivo}{altura}{n}{pagina}{credito original}
+\newcommand{\figura}[5]{%
+  \begin{center}
+    \includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}\par\vspace{2pt}
+    \fonte{#3}{#4}{#5}
+  \end{center}}
+
+% Caixa de equação destacada
+\newcommand{\eqbox}[1]{%
+  \begin{center}\setlength{\fboxsep}{6pt}\fcolorbox{azulprincipal}{azulprincipal!8}{$\displaystyle #1$}\end{center}}
+
+\setbeamertemplate{itemize items}[circle]

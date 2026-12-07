@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumerate}
+
+\title{Reconstrução 3D --- Resolução das questões}
+\author{Caio Burton Alves Alencar Pereira \and Benjamin Santos Silva}
+\date{8 de dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+Referência: Szeliski, \emph{Computer Vision: Algorithms and Applications}, 2ª ed.\ (2022), Cap.~13.
+
+\section*{Questão 1: estéreo fotométrico}
+
+\textbf{Enunciado.} Um pixel de uma superfície difusa foi fotografado sob três luzes, com $I_k=\rho\,\hat{\mathbf n}\cdot\mathbf v_k$ (Eq.~13.5), sendo
+\[
+    \mathbf v_1=(0,0,1),\quad \mathbf v_2=(1,0,1),\quad \mathbf v_3=(0,1,1),
+    \qquad I_1=0{,}6,\quad I_2=0{,}8,\quad I_3=0{,}9 .
+\]
+(a)~Recupere $\rho$ e $\hat{\mathbf n}$. (b)~Calcule $(p,q)$ com $\hat{\mathbf n}=(p,q,1)/\sqrt{1+p^2+q^2}$. (c)~Por que três luzes no mesmo azimute não resolvem o problema?
+
+\bigskip
+\textbf{Resolução.}
+
+Defina $\mathbf g=\rho\,\hat{\mathbf n}=(g_x,g_y,g_z)$. Então $I_k=\mathbf g\cdot\mathbf v_k$, um sistema \textbf{linear} em $\mathbf g$:
+\begin{align*}
+    I_1 &= g_z = 0{,}6,\
+    I_2 &= g_x+g_z = 0{,}8 \;\Rightarrow\; g_x=0{,}2,\
+    I_3 &= g_y+g_z = 0{,}9 \;\Rightarrow\; g_y=0{,}3.
+\end{align*}
+Logo $\mathbf g=(0{,}2;\ 0{,}3;\ 0{,}6)$.
+
+\medskip
+\textbf{(a)} Como $\|\hat{\mathbf n}\|=1$, o albedo é o módulo de $\mathbf g$:
+\[
+    \rho=\|\mathbf g\|=\sqrt{0{,}2^2+0{,}3^2+0{,}6^2}=\sqrt{0{,}04+0{,}09+0{,}36}=\sqrt{0{,}49}=\mathbf{0{,}7}.
+\]
+A normal é
+\[
+    \hat{\mathbf n}=\frac{\mathbf g}{\rho}=\Big(\tfrac{2}{7},\ \tfrac{3}{7},\ \tfrac{6}{7}\Big)\approx(0{,}29;\ 0{,}43;\ 0{,}86).
+\]
+
+\textbf{(b)} De $\hat{\mathbf n}\propto(p,q,1)$, tem-se $p=n_x/n_z$ e $q=n_y/n_z$:
+\[
+    p=\frac{2/7}{6/7}=\mathbf{\tfrac13},\qquad q=\frac{3/7}{6/7}=\mathbf{\tfrac12}.
+\]
+\emph{Conferência:} $\sqrt{1+\tfrac19+\tfrac14}=\sqrt{\tfrac{49}{36}}=\tfrac76$ e $(\tfrac13,\tfrac12,1)\cdot\tfrac67=(\tfrac27,\tfrac37,\tfrac67)$. \checkmark
+
+\textbf{(c)} O sistema $\mathbf V\,\mathbf g=\mathbf I$, com as linhas de $\mathbf V$ iguais aos $\mathbf v_k^\top$, só tem solução única se os $\mathbf v_k$ forem \textbf{linearmente independentes}. Luzes no mesmo azimute (mesma direção horizontal, variando apenas a elevação) são coplanares: os três vetores pertencem a um mesmo plano, $\det\mathbf V=0$ e o sistema perde posto. Não é possível separar as três componentes de $\mathbf g$, e o problema fica mal condicionado ou indeterminado (livro, p.~811).
+
+\section*{Questão 2: luz estruturada}
+
+\textbf{Enunciado.} Um sistema de luz estruturada usa código binário, com projetor de \textbf{1\,280 colunas} e câmera/projetor a \textbf{30\,Hz}. (a)~Quantos padrões são necessários? (b)~Quanto tempo leva uma varredura? (c)~O que o scanner mede se o objeto for um espelho verdadeiro?
+
+\bigskip
+\textbf{Resolução.}
+
+\textbf{(a)} Cada padrão projetado fornece \textbf{1 bit} do endereço da coluna. Com $n$ padrões distinguem-se $2^n$ colunas. É preciso $2^n\ge1280$:
+\[
+    2^{10}=1024<1280\le 2^{11}=2048 \;\Rightarrow\; n=\lceil\log_2 1280\rceil=\mathbf{11}\ \text{padrões}.
+\]
+(No exemplo do livro, com 1\,024 colunas, bastam 10 padrões.)
+
+\textbf{(b)} Um padrão por quadro, a 30\,Hz:
+\[
+    t=\frac{11}{30\ \text{Hz}}\approx\mathbf{0{,}37\ s}.
+\]
+
+\textbf{(c)} O scanner mede o \textbf{modelo virtual refletido no espelho}, e não a superfície do espelho. A câmera enxerga o reflexo do padrão projetado e o interpreta como se fosse a cena real, de modo que as profundidades obtidas correspondem à imagem virtual atrás do espelho. Para tratar esse caso é preciso uma técnica adicional, por exemplo procurar o reflexo do próprio dispositivo de escaneamento (Whelan et al., 2018). Superfícies com reflexão apenas moderada ainda permitem obter profundidade, pela reflexão difusa subjacente (livro, Seção 13.2, p.~820).
+
+\end{document}

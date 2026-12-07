@@ -1,16 +1,92 @@
 
 % 13.6 — Model-based reconstruction (p. 833)
-
 \section{Reconstrução baseada em modelos}
 
-% 13.6.1 — Architecture
-\subsection{Reconstrução arquitetônica}
+\begin{frame}{Arquitetura}
+    \begin{columns}[c]
+        \column{0.42\textwidth}
+        \figura{fig13_19}{4.6cm}{13.19}{834}{Debevec, Taylor e Malik 1996}
+        \column{0.58\textwidth}
+        \small
+        \begin{itemize}
+            \item Conhecimento prévio: planos e formas paramétricas, perpendiculares à gravidade e entre si.
+            \item \textbf{Façade}: o usuário alinha \textbf{blocos} a arestas; otimização dá dimensões e câmeras; \emph{model-based stereo} refina; \emph{view-dependent texture mapping} renderiza.
+            \item Interiores: panoramas + linhas verticais/horizontais.
+            \item Automático: linhas e pontos de fuga $\to$ \textbf{hipóteses de plano} (Werner e Zisserman, 2002; Sinha et al., 2009); fotogrametria comercial (Pix4D, Metashape).
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.6.2 — Facial modeling and tracking
-\subsection{Modelagem e rastreamento facial}
+\begin{frame}{Modelagem facial}
+    \figura{fig13_22}{4.1cm}{13.22}{837}{Pighin, Hecker et al.\ 1998}
+    \small
+    \begin{itemize}
+        \item A forma da cabeça cabe em \textbf{algumas dezenas de parâmetros}.
+        \item Pontos-chave em várias imagens adaptam um \textbf{modelo genérico}: com pouco mais de 100 pontos já é reconhecível (c); com a textura, fica animável.
+    \end{itemize}
+\end{frame}
 
-% 13.6.3 — Application: Facial animation
-\subsection{Aplicação: animação facial}
+\begin{frame}{Rastreamento facial e aplicações}
+    \begin{columns}[c]
+        \column{0.55\textwidth}
+        \figura{fig13_23}{4.3cm}{13.23}{839}{(a) Pighin et al.\ 2002; (b) Zhang et al.\ 2004}
+        \column{0.45\textwidth}
+        \small
+        \begin{itemize}
+            \item (a) modelos ajustados a 5 vídeos; abaixo, modelo sintético reanimado.
+            \item (b) ajuste a superfícies de \emph{spacetime stereo}.
+            \item Aplicações: rastreio de cabeça, \emph{face transfer}, avatares, selfies 3D e \textbf{reiluminação de retratos} (\emph{Portrait Light}).
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.6.4 — Human body modeling and tracking
-\subsection{Modelagem e rastreamento do corpo humano}
+\begin{frame}{Animação facial: modelos 3D morfáveis}
+    \begin{columns}[c]
+        \column{0.55\textwidth}
+        \figura{fig13_25}{4.8cm}{13.25}{841}{Blanz e Vetter 1999}
+        \column{0.45\textwidth}
+        \small
+        \begin{enumerate}
+            \item \textbf{200 varreduras} coloridas $(X,Y,Z,R,G,B)$.
+            \item Vértices \textbf{em correspondência}.
+            \item \textbf{PCA}: direções = gênero, expressão, peso; caricaturas.
+            \item \textbf{Ajuste} a uma imagem por descida de gradiente (inicialização manual).
+        \end{enumerate}
+        \vspace{2pt}
+        Animação por desempenho: \emph{Benjamin Button} (CONTOUR $\to$ FACS).
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Corpo humano: cadeias cinemáticas}
+    \figura{fig13_27}{3.0cm}{13.27}{845}{(a) Rehg et al.\ 2003; (b) Bregler et al.\ 2004; (c--d) Sigal et al.\ 2004}
+    \small
+    \begin{itemize}
+        \item Etapas: subtração de fundo, detecção, rastreamento (fluxo, modelos 3D, \emph{particle filtering}), ajuste de forma, reconhecimento de atividade.
+        \item \textbf{Cadeia cinemática}: comprimento dos membros + ângulos; \textbf{cinemática inversa}. Mão (a): 2 DOF na base do dedo, 1 DOF nas juntas.
+        \item Bases: HumanEva, MPI FAUST, AMASS.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Esqueleto do Kinect e SCAPE}
+    \begin{columns}[c]
+        \column{0.5\textwidth}
+        \figura{fig13_28}{3.2cm}{13.28}{847}{Shotton et al.\ 2013}
+        \column{0.5\textwidth}
+        \figura{fig13_29}{3.2cm}{13.29}{848}{Guan, Weiss et al.\ 2009}
+    \end{columns}
+    \small
+    \begin{itemize}
+        \item \textbf{Kinect}: classificação por pixel de partes do corpo $\to$ juntas $\to$ esqueleto (continuidade temporal).
+        \item \textbf{SCAPE}: forma em função de pessoa e pose, aprendida de varreduras; só roupa justa. Guan et al.: forma e pose de \textbf{uma imagem}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{SMPL e SMPL-X}
+    \figura{fig13_30}{3.8cm}{13.30}{849}{Pavlakos, Choutas et al.\ 2019}
+    \small
+    \begin{itemize}
+        \item \textbf{SMPL} (Loper et al., 2015): malha \emph{skinned} com pose de repouso e \emph{blend shapes} de pose e de identidade.
+        \item \textbf{SMPL-X}: corpo + mãos (MANO) + rosto expressivo; \emph{prior} VPoser treinado no AMASS.
+        \item Regressão direta de uma imagem (ExPose); sucessores: VIBE, STAR, GHUM.
+    \end{itemize}
+\end{frame}

@@ -1,12 +1,44 @@
 
 % Capítulo 13 — Introdução (p. 808)
-
 \section{Introdução à reconstrução 3D}
 
-\subsection{Conceito de reconstrução 3D}
+\begin{frame}{O que é reconstrução 3D?}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{itemize}
+            \item Recuperar \textbf{forma} e \textbf{aparência} de objetos e cenas a partir de imagens e sensores de profundidade.
+            \item \emph{Stereo} (Cap.~12) é \textbf{apenas uma} das pistas possíveis.
+            \item Este capítulo é um panorama: nenhuma técnica é aprofundada.
+        \end{itemize}
+        \column{0.5\textwidth}
+        \small
+        \textbf{Roteiro}
+        \begin{itemize}
+            \item 13.1 Pistas visuais: sombreamento, textura, foco
+            \item 13.2 Escaneamento 3D e fusão
+            \item 13.3--13.5 Superfícies, pontos, volumes
+            \item 13.6 Modelos: arquitetura, rosto, corpo
+            \item 13.7 Textura, albedo e BRDF
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-\subsection{Objetivos e fundamentos}
-
-\subsection{Geometria e aparência}
-
-\subsection{Visão geral das técnicas}
+\begin{frame}{Visão geral das técnicas}
+    \begin{columns}[c]
+        \column{0.62\textwidth}
+        \figura{fig13_1}{6.2cm}{13.1}{806}{vários autores}
+        \column{0.38\textwidth}
+        \scriptsize
+        \begin{tabular}{@{}ll@{}}
+            (a) & sombreamento\\
+            (b) & gradiente de textura\\
+            (c) & profundidade por foco\\
+            (d) & sombra de uma haste\\
+            (e) & fusão de \emph{range maps}\\
+            (f) & modelagem por pontos\\
+            (g) & prédio: linhas e planos\\
+            (h) & rosto (\emph{spacetime stereo})\\
+            (i) & corpo, expressão, gestos
+        \end{tabular}
+    \end{columns}
+\end{frame}

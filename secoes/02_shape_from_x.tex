@@ -1,16 +1,64 @@
 
 % 13.1 — Shape from X (p. 809)
-
 \section{Shape from X}
 
-% 13.1.1 — Shape from shading and photometric stereo
-\subsection{Shape from Shading}
+\begin{frame}{Shape from shading}
+    \begin{itemize}
+        \item O brilho aparente depende do ângulo entre a \textbf{normal local} e a luz (Horn, 1975). Hipóteses: albedo uniforme, luz e observador distantes.
+    \end{itemize}
+    \eqbox{I(x,y)=R\big(p,q\big),\qquad R(p,q)=\max\!\Big(0,\;\rho\,\tfrac{p\,v_x+q\,v_y+v_z}{\sqrt{1+p^2+q^2}}\Big)}
+    {\scriptsize $(p,q)=(z_x,z_y)$; $\rho$: albedo; $\mathbf v$: direção da luz (13.1--13.2).}
+    \begin{itemize}
+        \item Mal-posto (mais incógnitas que medidas). Restrições: \textbf{suavidade} $\int\!\|\nabla p\|^2+\|\nabla q\|^2$ (13.3) e \textbf{integrabilidade} $\int (p_y-q_x)^2$ (13.4).
+        \item Sofre com mínimos locais; albedo real raramente é uniforme $\Rightarrow$ combinar com \emph{stereo} ou textura conhecida.
+    \end{itemize}
+\end{frame}
 
-% 13.1.1 — Photometric stereo
-\subsection{Photometric Stereo}
+\begin{frame}{Estéreo fotométrico}
+    \begin{columns}[c]
+        \column{0.5\textwidth}
+        \figura{fig13_3}{3.8cm}{13.3}{812}{Logothetis, Mecca e Cipolla 2019}
+        {\scriptsize Reconstrução multivista: COLMAP, Park et al.\ (2017) e Logothetis et al.\ (2019).}
+        \column{0.5\textwidth}
+        \small
+        \begin{itemize}
+            \item \textbf{Várias luzes} ligadas seletivamente (Woodham, 1981): fazem o papel das câmeras.
+            \item Superfície difusa: sistema \textbf{linear} por pixel, com $\ge3$ luzes independentes:
+        \end{itemize}
+        \eqbox{I_k=\rho\,\hat{\mathbf n}\cdot\mathbf v_k}
+        \small
+        \begin{itemize}
+            \item Normais $\to$ integradas em profundidade. \emph{Multi-view stereo} dá a forma grossa; o fotométrico, o detalhe.
+            \item Também funciona ao ar livre, usando o Sol (Fig.~13.4).
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.1.2 — Shape from texture
-\subsection{Shape from Texture}
+\begin{frame}{Shape from texture}
+    \begin{columns}[c]
+        \column{0.58\textwidth}
+        \figura{fig13_5}{4.6cm}{13.5}{813}{(a--b) Gårding 1992; (c--d) Savarese et al.\ 2005}
+        \column{0.42\textwidth}
+        \small
+        \begin{itemize}
+            \item O \textbf{encurtamento} (\emph{foreshortening}) de texturas regulares informa a orientação local.
+            \item Etapas: extrair padrões ou frequências $\to$ deformações afins $\to$ orientação.
+            \item Se o padrão é regular: ajustar uma grade deformada.
+            \item \textbf{Espelho curvo}: a deformação de um padrão refletido revela a forma (c--d).
+        \end{itemize}
+    \end{columns}
+\end{frame}
 
-% 13.1.3 — Shape from focus
-\subsection{Shape from Focus}
+\begin{frame}{Shape from focus / depth from defocus}
+    \begin{columns}[c]
+        \column{0.55\textwidth}
+        \figura{fig13_6}{5.0cm}{13.6}{815}{Nayar, Watanabe e Noguchi 1996}
+        \column{0.45\textwidth}
+        \small
+        \begin{itemize}
+            \item O \textbf{desfoque} cresce longe do plano de foco (círculo de confusão).
+            \item Desafios: \textbf{(1)} o desfoque cresce nos dois sentidos $\to$ $\ge 2$ imagens com focos distintos; \textbf{(2)} a ampliação varia $\to$ óptica \textbf{telecêntrica}; \textbf{(3)} estimar o desfoque com robustez (filtros racionais).
+            \item Sensor em tempo real: 2 CCDs no mesmo caminho óptico + padrão xadrez iluminado.
+        \end{itemize}
+    \end{columns}
+\end{frame}
