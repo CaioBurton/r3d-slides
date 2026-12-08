@@ -16,36 +16,109 @@
     \end{columns}
 \end{frame}
 
-\begin{frame}{Luz estruturada e Kinect}
-    \figura{fig13_9}{2.9cm}{13.9}{818}{Zhang 2012}
+\begin{frame}{Luz estruturada: qual coluna do projetor estou vendo?}
+    \textbf{Problema:} com a faixa de luz, o tempo de escaneamento cresce com o número de planos de profundidade, em geral comparável ao número de pixels na largura da imagem.
+
+    \medskip
+    \textbf{Ideia:} acender e apagar os pixels do projetor de forma estruturada, com um \textbf{código binário ou Gray}.
+
+    \medskip
+    \textbf{Passo a passo}, com um projetor de 1\,024 colunas:
+    \begin{enumerate}
+        \item Cada coluna tem um endereço de \textbf{10 bits} (de 0 a 1\,023).
+        \item Projete o primeiro bit, depois o segundo, e assim por diante.
+        \item Após \textbf{10 projeções}, cada pixel da câmera sabe \textbf{qual coluna} do projetor está vendo.
+    \end{enumerate}
+
+    \medskip
+    \textbf{Ganho:} cerca de $1/3$ s em um sistema câmera--projetor sincronizado a 30\,Hz.
+\end{frame}
+
+\begin{frame}{Um padrão só: franjas e Kinect}
+    \figura{fig13_9}{1.9cm}{13.9}{818}{Zhang 2012}
+    \vspace{-4pt}
+    {\centering\footnotesize (a) projetor e câmeras \quad (b) pontos infravermelhos na cena \quad (c) mapa de profundidade\par}
     \small
+    Para escanear em \emph{frame-rate}, projeta-se \textbf{um único padrão texturizado}.
+    \begin{enumerate}
+        \item O Kinect projeta pontos infravermelhos (\emph{speckle}): parecem aleatórios, mas o padrão é \textbf{conhecido e calibrado}.
+        \item Mede-se o deslocamento horizontal (\textbf{paralaxe}) entre os pontos vistos pela câmera IR e as posições esperadas.
+        \item Daí sai o \textbf{mapa de profundidade}, interpolando os pixels que os pontos não iluminam.
+    \end{enumerate}
     \begin{itemize}
-        \item \textbf{Código binário/Gray}: com 1\,024 colunas, bastam \textbf{10 padrões} (cerca de $1/3$ s a 30\,Hz). Também: franjas senoidais (\emph{fringe projection}).
-        \item \textbf{Kinect}: padrão IR \emph{speckle} pseudoaleatório; a \textbf{paralaxe} dos pontos em relação ao esperado dá a profundidade (painel c: sombras onde o projetor não alcança).
+        \item Áreas pretas em (c): ``sombras'' que o projetor não ilumina.
+        \item Alternativa: \textbf{franjas senoidais} (\emph{fringe projection}), em que o deslocamento relativo de fase revela as deformações da superfície.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{ToF, \emph{stereo} ativo e \emph{spacetime stereo}}
-    \figura{fig13_10}{3.6cm}{13.10}{819}{Zhang, Snavely et al.\ 2004}
+\begin{frame}{Outras formas de medir: ToF e \emph{stereo} ativo}
+    \small
+    \begin{columns}[t,onlytextwidth]
+        \column{0.47\textwidth}
+        \begin{block}{\emph{Time of Flight} (ToF)}
+            \textbf{Ideia:} medir o \textbf{tempo de voo} da luz até cada pixel da cena.
+            \begin{itemize}
+                \item Luz \textbf{pulsada}: integra a luz que retorna durante um curto intervalo (3DV Zcam).
+                \item Luz de \textbf{amplitude modulada}: usa medidas de fase (Kinect V2).
+            \end{itemize}
+        \end{block}
+        \column{0.47\textwidth}
+        \begin{block}{\emph{Stereo} ativo}
+            \textbf{Ideia:} iluminação ativa em um arranjo \emph{stereo}.
+            \begin{itemize}
+                \item \textbf{Faixas aleatórias} criam textura artificial e ajudam a casar superfícies sem textura.
+                \item \textbf{Série conhecida de faixas}: correspondência sem ambiguidade, inclusive profundidade em pixels vistos por uma só câmera.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+    \medskip
+    \textbf{Cuidado (sensores ativos):} em \textbf{espelhos}, o scanner captura o modelo 3D virtual visto no reflexo.
+\end{frame}
+
+\begin{frame}{\emph{Spacetime stereo}: rostos em movimento}
+    \figura{fig13_10}{3.2cm}{13.10}{819}{Zhang, Snavely et al.\ 2004}
+    \vspace{-4pt}
+    {\centering\footnotesize (a) quadros consecutivos de uma das duas câmeras \qquad (b) superfície 3D obtida\par}
     \small
     \begin{itemize}
-        \item \textbf{ToF}: luz pulsada ou modulada; mede o tempo/fase de retorno (Kinect V2).
-        \item \textbf{\emph{Stereo} ativo}: padrões projetados dão textura artificial ou correspondência sem ambiguidade.
-        \item \textbf{\emph{Spacetime stereo}}: profundidade quase constante numa janela espaço-tempo $\Rightarrow$ rostos densos em \emph{frame-rate}.
-        \item Cuidado: \textbf{espelhos} --- o scanner mede o modelo virtual refletido.
+        \item \textbf{Problema:} projetar vários padrões em geral exige que a cena fique parada.
+        \item \textbf{Ideia:} supor que a profundidade é quase constante em uma \textbf{janela espaço-tempo} ao redor de cada pixel, e usar essa janela para casar e reconstruir.
+        \item \textbf{Cuidado:} conforme a forma e o movimento, a hipótese pode falhar; modelar a \textbf{variação linear} da disparidade na janela melhora o resultado.
+        \item Em (a), um a cada cinco quadros não tem faixas, para extrair a \textbf{textura}.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Fusão de profundidade: ICP e VRIP}
-    \begin{columns}[c]
-        \column{0.55\textwidth}
-        \figura{fig13_11}{4.6cm}{13.11}{822}{Curless e Levoy 1996}
+\begin{frame}{Fusão de profundidade (1): alinhar com ICP}
+    Cada imagem de profundidade dá só um \textbf{modelo parcial}. Para completar o objeto:
+    \[ \text{modelos parciais} \;\to\; \textbf{1. registro (alinhar)} \;\to\; \textbf{2. integração (fundir)} \]
+
+    \textbf{ICP} (\emph{Iterative Closest Point}) alterna dois passos:
+    \begin{enumerate}
+        \item \textbf{Casar:} achar os pontos mais próximos entre as duas superfícies.
+        \item \textbf{Alinhar:} resolver o problema de \textbf{orientação absoluta 3D} com esses pares.
+    \end{enumerate}
+    \begin{itemize}
+        \item Como a sobreposição é parcial e pode haver \emph{outliers}, usam-se critérios \textbf{robustos}.
+        \item \textbf{Limitação:} só acha um \textbf{ótimo local}. Sem um alinhamento inicial conhecido, é preciso busca mais global, com descritores como \emph{spin images}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Fusão de profundidade (2): integrar com TSDF/VRIP}
+    \begin{columns}[c,onlytextwidth]
         \column{0.45\textwidth}
+        \figura{fig13_11}{4.2cm}{13.11}{822}{Curless e Levoy 1996}
+        {\footnotesize (a) duas funções de distância, seus pesos e a combinação \quad (b) rótulos para preencher buracos\par}
+        \column{0.52\textwidth}
         \small
+        \textbf{VRIP} usa uma função de \textbf{distância com sinal truncada} (TSDF):
+        \begin{enumerate}
+            \item Calcule, para cada imagem de profundidade, uma função de distância com sinal \textbf{ponderada}.
+            \item Combine as funções por \textbf{média ponderada}.
+            \item Extraia a malha no \textbf{cruzamento por zero}, com \emph{marching cubes}.
+        \end{enumerate}
         \begin{itemize}
-            \item \textbf{Registro}: \textbf{ICP} alterna casar pontos mais próximos e resolver a orientação absoluta 3D; só acha ótimos locais.
-            \item \textbf{Integração}: média ponderada de funções de distância com sinal truncadas (\textbf{TSDF/VRIP}).
-            \item Rótulos de espaço vazio/não visto preenchem buracos (b); \emph{marching cubes} extrai a malha.
+            \item Só os valores \textbf{próximos à superfície} são armazenados.
+            \item Rótulos de espaço \textbf{vazio} e \textbf{não visto} permitem preencher buracos (b).
         \end{itemize}
     \end{columns}
 \end{frame}
